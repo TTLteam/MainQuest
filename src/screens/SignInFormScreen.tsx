@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Alert, Platform, SafeAreaView, ScrollView, Text, TextInput, View } from 'react-native';
+import { Alert, KeyboardAvoidingView, Platform, SafeAreaView, ScrollView, Text, TextInput, View } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { usePixelStyles, PixelButton,
   PixelCard,
@@ -132,7 +132,11 @@ export function SignInFormScreen({ role, onBack, onSubmit }: SignInFormScreenPro
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: theme.canvas }}>
       <StatusBar style={theme.statusBar} />
-      <ScrollView contentContainerStyle={{ padding: theme.spacing.md, flexGrow: 1, justifyContent: 'center' }}>
+      <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
+      <ScrollView
+        keyboardShouldPersistTaps="handled"
+        contentContainerStyle={{ padding: theme.spacing.md, flexGrow: 1, justifyContent: 'center' }}
+      >
         <PixelCard
           icon={isChild ? 'pixel_monster' : 'shield'} title={isChild ? 'CHILD SIGN-IN' : 'PARENT SIGN-IN'}
           badge="PROFILE"
@@ -234,6 +238,7 @@ export function SignInFormScreen({ role, onBack, onSubmit }: SignInFormScreenPro
           {isChild ? 'LAST LOGIN IS REMEMBERED FOR QUICK SIGN-IN' : 'PARENT MODE USES THE PIN GATE'}
         </Text>
       </ScrollView>
+      </KeyboardAvoidingView>
     </SafeAreaView>
   );
 }

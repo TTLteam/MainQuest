@@ -8,7 +8,7 @@
  */
 
 import React, { useCallback, useEffect, useState } from 'react';
-import { Alert, Image, Modal, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
+import { Alert, Image, KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
 import * as DocumentPicker from 'expo-document-picker';
 import * as ImagePicker from 'expo-image-picker';
 import { PixelButton } from '../../components/PixelCard';
@@ -461,7 +461,7 @@ export function ChooseMapScreen({ onOpenMap }: { onOpenMap: (map: SubjectMap) =>
 
       {/* Upload sheet (new map or append chapters) */}
       <Modal visible={sheet.visible} transparent animationType="slide">
-        <View style={{ flex: 1, backgroundColor: 'rgba(20,10,4,0.9)', justifyContent: 'flex-end' }}>
+        <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} style={{ flex: 1, backgroundColor: 'rgba(20,10,4,0.9)', justifyContent: 'flex-end' }}>
           <View style={{ backgroundColor: C.parchment, borderWidth: 4, borderColor: C.umberOutline, padding: 16 }}>
             <Text style={{ fontFamily: fonts.px, fontSize: 16, fontWeight: '700', color: C.signText, marginBottom: 10 }}>
               {sheet.mapId ? '➕ ADD CHAPTERS TO MAP' : '🗺 NEW SUBJECT MAP'}
@@ -547,7 +547,7 @@ export function ChooseMapScreen({ onOpenMap }: { onOpenMap: (map: SubjectMap) =>
               </View>
             </View>
           </View>
-        </View>
+        </KeyboardAvoidingView>
       </Modal>
 
       {/* 3-dot map options modal: Rename or Delete */}
@@ -588,7 +588,7 @@ export function ChooseMapScreen({ onOpenMap }: { onOpenMap: (map: SubjectMap) =>
 
       {/* Rename subject modal */}
       <Modal visible={renamingMap !== null} transparent animationType="fade" onRequestClose={() => setRenamingMap(null)}>
-        <View style={{ flex: 1, backgroundColor: 'rgba(20,10,4,0.78)', justifyContent: 'center', padding: 24 }}>
+        <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} style={{ flex: 1, backgroundColor: 'rgba(20,10,4,0.78)', justifyContent: 'center', padding: 24 }}>
           <View style={{ backgroundColor: C.parchment, borderWidth: 4, borderColor: C.umberOutline, padding: 16 }}>
             <Text style={{ fontFamily: fonts.px, fontSize: 16, fontWeight: '700', color: C.signText, marginBottom: 10 }}>
               RENAME SUBJECT
@@ -631,7 +631,7 @@ export function ChooseMapScreen({ onOpenMap }: { onOpenMap: (map: SubjectMap) =>
               </View>
             </View>
           </View>
-        </View>
+        </KeyboardAvoidingView>
       </Modal>
     </View>
   );
